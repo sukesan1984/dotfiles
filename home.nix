@@ -83,6 +83,12 @@
       tag = {
         gpgSign = true;
       };
+      # github.com の認証は gh に任せる（キーチェーンのダイアログを出さない）。
+      # 先頭の空文字で system の osxkeychain を打ち消す。他ホストは osxkeychain のまま。
+      credential."https://github.com".helper = [
+        ""
+        "!gh auth git-credential"
+      ];
     };
 
   };
